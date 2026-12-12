@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 
-import { TOPICS, sendEnquiry, validate, type Errors, type Values } from '../contact'
+import { TOPICS, sendEnquiry, validate, type Values } from '../contact'
 
 const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT
 type Status = 'idle' | 'sending' | 'sent' | 'error'
@@ -10,7 +10,7 @@ const EMPTY: Values = { name: '', email: '', topic: TOPICS[0], message: '', cons
 export function ContactForm() {
   const id = useId()
   const [values, setValues] = useState<Values>(EMPTY)
-  const [errors, setErrors] = useState<Errors>({})
+  const errors = validate(values)
   const [touched, setTouched] = useState<Partial<Record<keyof Values, boolean>>>({})
   const [status, setStatus] = useState<Status>('idle')
   const formRef = useRef<HTMLFormElement>(null)
@@ -20,13 +20,10 @@ export function ContactForm() {
   }
 
   const set = <K extends keyof Values>(key: K, val: Values[K]) => {
-    const next = { ...values, [key]: val }
-    setValues(next)
-    if (touched[key]) setErrors(validate(next))
+    setValues((current) => ({ ...current, [key]: val }))
   }
   const blur = (key: keyof Values) => {
     setTouched((t) => ({ ...t, [key]: true }))
-    setErrors(validate(values))
   }
   const err = (key: keyof Values) => (touched[key] ? errors[key] : undefined)
   const fid = (key: string) => `${id}-${key}`
@@ -38,10 +35,8 @@ export function ContactForm() {
       setStatus('error')
       return
     }
-    const found = validate(values)
-    setErrors(found)
     setTouched({ name: true, email: true, message: true, consent: true })
-    const first = (Object.keys(found) as (keyof Values)[])[0]
+    const first = (Object.keys(errors) as (keyof Values)[])[0]
     if (first) {
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
       return
@@ -71,7 +66,6 @@ export function ContactForm() {
             onClick={() => {
               setValues(EMPTY)
               setTouched({})
-              setErrors({})
               setStatus('idle')
             }}
           >
