@@ -1,11 +1,27 @@
 name: Landing page
-on: [pull_request, workflow_dispatch]
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      - name: Validate release source
+        env:
+          SOURCE_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::Manual redeploys must use main"
+            exit 1
+          fi
+          if [[ "$GITHUB_BASE_REF" == main && ("$GITHUB_HEAD_REF" != dev || "$SOURCE_REPO" != "$GITHUB_REPOSITORY") ]]; then
+            echo "::error::Release to main through a dev pull request"
+            exit 1
+          fi
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
@@ -13,17 +29,31 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck && pnpm test && pnpm build
   release:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     needs: check
     runs-on: ubuntu-latest
-    environment: prod
-    concurrency: sideby-site-prod
+    environment: ${{ github.ref == 'refs/heads/main' && 'prod' || 'dev' }}
+    concurrency:
+      group: sideby-site-${{ github.ref == 'refs/heads/main' && 'prod' || 'dev' }}
+      cancel-in-progress: false
     permissions: { contents: read, id-token: write }
     env:
+      STAGE: ${{ github.ref == 'refs/heads/main' && 'prod' || 'dev' }}
       AWS_REGION: ${{ vars.AWS_REGION }}
       SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
       CERTIFICATE_ARN: ${{ vars.CERTIFICATE_ARN }}
+      DEPLOY_ROLE_ARN: ${{ vars.DEPLOY_ROLE_ARN }}
     steps:
+      - name: Validate deployment configuration
+        run: |
+          : "${AWS_REGION:?}" "${SITE_DOMAIN:?}" "${CERTIFICATE_ARN:?}" "${DEPLOY_ROLE_ARN:?}"
+          [[ "$AWS_REGION" == eu-central-1 ]]
+          [[ "$CERTIFICATE_ARN" == arn:aws:acm:us-east-1:*:certificate/* ]]
+          [[ "$DEPLOY_ROLE_ARN" == arn:aws:iam::*:role/sideby-site-github-actions-"$STAGE" ]]
+          case "$STAGE:$SITE_DOMAIN" in
+            prod:welcome.sideby.community|dev:welcome-dev.sideby.community) ;;
+            *) echo "::error::Unexpected landing page domain for $STAGE"; exit 1 ;;
+          esac
       - uses: actions/checkout@v4
         with: { lfs: true }
       - uses: pnpm/action-setup@v4
@@ -32,12 +62,17 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ env.DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-      - run: pnpm exec sst deploy --stage prod
+      - run: pnpm exec sst deploy --stage "$STAGE"
       - name: Record release and verify content directly on the new distribution
         run: |
           target=$(jq -er .distribution .sst/outputs.json)
+          endpoint=$(jq -er .contactEndpoint .sst/outputs.json)
+          # An invalid message must reach the handler and be rejected without sending email.
+          status=$(curl --silent --show-error --max-time 20 -o /dev/null -w '%{http_code}' \
+            -H "Origin: https://${SITE_DOMAIN}" -H 'Content-Type: application/json' --data '{}' "$endpoint")
+          [[ "$status" == 400 ]] || { echo "Unexpected contact API status: $status"; exit 1; }
           echo "${GITHUB_SHA} → https://${SITE_DOMAIN} (distribution: ${target})" >> "$GITHUB_STEP_SUMMARY"
           for page in / /privacy/; do
             curl --fail --silent --show-error --retry 5 --connect-to "${SITE_DOMAIN}:443:${target}:443" "https://${SITE_DOMAIN}${page}" -o /tmp/page.html

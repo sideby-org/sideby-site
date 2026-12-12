@@ -3,17 +3,18 @@
 export default $config({
   async app(input) {
     const pkg = await import('./package.json')
-    if (input.stage !== 'prod' || !process.env.AWS_REGION) {
-      throw new Error('Production deployment requires stage prod and AWS_REGION')
+    if ((input.stage !== 'prod' && input.stage !== 'dev') || !process.env.AWS_REGION) {
+      throw new Error('Deployment requires stage dev or prod and AWS_REGION')
     }
     return { name: pkg.name, home: 'aws', protect: true, removal: 'retain', providers: { aws: { region: process.env.AWS_REGION } } }
   },
   async run() {
     const name = process.env.SITE_DOMAIN
     const cert = process.env.CERTIFICATE_ARN
-    if (!name || !cert) throw new Error('Set SITE_DOMAIN and CERTIFICATE_ARN')
+    const expected = $app.stage === 'prod' ? 'welcome.sideby.community' : 'welcome-dev.sideby.community'
+    if (name !== expected || !cert) throw new Error(`Set SITE_DOMAIN=${expected} and CERTIFICATE_ARN`)
     const origin = `https://${name}`
-    const parameter = '/sideby-site/prod/contact/recipient'
+    const parameter = `/sideby-site/${$app.stage}/contact/recipient`
     const account = (await aws.getCallerIdentity()).accountId
     const region = process.env.AWS_REGION
     const api = new sst.aws.ApiGatewayV2('ContactApi', {
@@ -48,12 +49,13 @@ export default $config({
       ...alarm, namespace: 'AWS/SES', metricName: 'Bounce',
     })
 
+    const contactEndpoint = api.url.apply(url => `${url}/contact`)
     const site = new sst.aws.StaticSite('Landing', {
       build: { command: 'pnpm build', output: 'dist' },
-      environment: { VITE_CONTACT_ENDPOINT: api.url.apply(url => `${url}/contact`) },
+      environment: { VITE_CONTACT_ENDPOINT: contactEndpoint },
       domain: { name, cert, dns: false },
     })
-    if (!site.nodes.cdn) throw new Error('Production requires a CloudFront distribution')
-    return { url: site.url, distribution: site.nodes.cdn.nodes.distribution.domainName, contactAlerts: alerts.arn }
+    if (!site.nodes.cdn) throw new Error('Landing site requires a CloudFront distribution')
+    return { url: site.url, distribution: site.nodes.cdn.nodes.distribution.domainName, contactAlerts: alerts.arn, contactEndpoint }
   },
 })
