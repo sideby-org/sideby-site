@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 
 import { TOPICS, sendEnquiry, validate, type Values } from '../contact'
 
@@ -7,6 +7,11 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 const EMPTY: Values = { name: '', email: '', topic: TOPICS[0], message: '', consent: false, company: '' }
 
+function reveal(element: HTMLElement | null) {
+  element?.focus({ preventScroll: true })
+  element?.scrollIntoView({ block: 'center', behavior: 'instant' })
+}
+
 export function ContactForm() {
   const id = useId()
   const [values, setValues] = useState<Values>(EMPTY)
@@ -14,6 +19,11 @@ export function ContactForm() {
   const [touched, setTouched] = useState<Partial<Record<keyof Values, boolean>>>({})
   const [status, setStatus] = useState<Status>('idle')
   const formRef = useRef<HTMLFormElement>(null)
+  const resultRef = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    if (status === 'sent' || status === 'error') reveal(resultRef.current)
+  }, [status])
 
   if (!ENDPOINT) {
     return <p className="form-card">Contact options are coming soon.</p>
@@ -32,13 +42,14 @@ export function ContactForm() {
     e.preventDefault()
     if (status === 'sending') return
     if (values.company) {
+      if (status === 'error') reveal(resultRef.current)
       setStatus('error')
       return
     }
     setTouched({ name: true, email: true, message: true, consent: true })
     const first = (Object.keys(errors) as (keyof Values)[])[0]
     if (first) {
-      formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
+      reveal(formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`) ?? null)
       return
     }
     setStatus('sending')
@@ -52,7 +63,7 @@ export function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div className="form-card" role="status" aria-live="polite">
+      <div ref={resultRef} tabIndex={-1} className="form-card" role="status" aria-live="polite">
         <div className="form-success">
           <img src="/sideby-icon.svg" alt="" width={64} height={64} />
           <h3>Message sent — thank you!</h3>
@@ -79,7 +90,7 @@ export function ContactForm() {
   return (
     <form ref={formRef} className="form-card" onSubmit={onSubmit} noValidate aria-describedby={status === 'error' ? fid('alert') : undefined}>
       {status === 'error' && (
-        <div className="form-alert error" role="alert" id={fid('alert')}>
+        <div ref={resultRef} tabIndex={-1} className="form-alert error" role="alert" id={fid('alert')}>
           <span aria-hidden="true">⚠️</span>
           <span>
             We couldn’t confirm your message was sent. Please try again in a moment.
