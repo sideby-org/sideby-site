@@ -20,9 +20,14 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>('idle')
   const formRef = useRef<HTMLFormElement>(null)
   const resultRef = useRef<HTMLDivElement>(null)
+  const restarting = useRef(false)
 
   useLayoutEffect(() => {
     if (status === 'sent' || status === 'error') reveal(resultRef.current)
+    if (status === 'idle' && restarting.current) {
+      restarting.current = false
+      reveal(formRef.current?.querySelector<HTMLInputElement>('[name="name"]') ?? null)
+    }
   }, [status])
 
   if (!ENDPOINT) {
@@ -49,7 +54,13 @@ export function ContactForm() {
     setTouched({ name: true, email: true, message: true, consent: true })
     const first = (Object.keys(errors) as (keyof Values)[])[0]
     if (first) {
-      reveal(formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`) ?? null)
+      const field = formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)
+      if (first === 'consent') {
+        field?.focus({ preventScroll: true })
+        field?.closest('.consent')?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+      } else {
+        reveal(field ?? null)
+      }
       return
     }
     setStatus('sending')
@@ -63,25 +74,28 @@ export function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div ref={resultRef} tabIndex={-1} className="form-card" role="status" aria-live="polite">
+      <div ref={resultRef} tabIndex={-1} className="form-card confirmation" role="status" aria-live="polite">
         <div className="form-success">
           <img src="/sideby-icon.svg" alt="" width={64} height={64} />
           <h3>Message sent — thank you!</h3>
           <p>We’ll get back to you at {values.email.trim()}, usually within two working days.</p>
-          {import.meta.env.VITE_APP_ORIGIN && (
-            <a className="btn btn-primary" href={import.meta.env.VITE_APP_ORIGIN} referrerPolicy="no-referrer">Try Sideby</a>
-          )}
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={() => {
-              setValues(EMPTY)
-              setTouched({})
-              setStatus('idle')
-            }}
-          >
-            Send another message
-          </button>
+          <div className="confirmation-actions">
+            {import.meta.env.VITE_APP_ORIGIN && (
+              <a className="btn btn-primary" href={import.meta.env.VITE_APP_ORIGIN} referrerPolicy="no-referrer">Try Sideby</a>
+            )}
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => {
+                restarting.current = true
+                setValues(EMPTY)
+                setTouched({})
+                setStatus('idle')
+              }}
+            >
+              Send another message
+            </button>
+          </div>
         </div>
       </div>
     )
@@ -176,6 +190,7 @@ export function ContactForm() {
             <input
               type="checkbox"
               name="consent"
+              required
               checked={values.consent}
               onChange={(e) => {
                 set('consent', e.target.checked)
@@ -192,11 +207,14 @@ export function ContactForm() {
               . We never add you to a mailing list.
             </span>
           </label>
-          {err('consent') && <p className="field-error" id={fid('consent-err')}>{err('consent')}</p>}
         </div>
 
         <div className="form-footer full">
-          <small>We usually reply within two working days.</small>
+          {err('consent') ? (
+            <strong className="consent-error" role="alert" id={fid('consent-err')}>Check the box above to send.</strong>
+          ) : (
+            <small>We usually reply within two working days.</small>
+          )}
           <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
             {status === 'sending' ? (
               <>

@@ -925,6 +925,7 @@ select.input {
   color: var(--muted);
 }
 .field label.consent {
+  scroll-margin-top: calc(84px + env(safe-area-inset-top));
   display: flex;
   gap: 10px;
   align-items: flex-start;
@@ -954,6 +955,14 @@ select.input {
   color: var(--muted);
   font-size: 12.5px;
 }
+.consent-error {
+  color: var(--danger);
+  font-size: 13px;
+}
+.consent input[aria-invalid='true'] {
+  outline: 2px solid var(--danger);
+  outline-offset: 2px;
+}
 .honeypot {
   position: absolute;
   left: -10000px;
@@ -975,15 +984,40 @@ select.input {
   background: var(--danger-muted);
   color: var(--danger);
 }
+.contact:has(.confirmation) {
+  min-height: 100dvh;
+  padding: calc(96px + env(safe-area-inset-top)) 0 24px;
+  display: grid;
+  align-items: center;
+  overflow-anchor: none;
+}
+.contact-grid:has(.confirmation) {
+  grid-template-columns: minmax(0, 580px);
+  justify-content: center;
+}
+.contact-grid:has(.confirmation) .contact-intro {
+  display: none;
+}
+.confirmation {
+  scroll-margin-top: calc(72px + env(safe-area-inset-top));
+}
+.confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
 .form-success {
   text-align: center;
-  padding: 36px 8px;
+  padding: clamp(0px, 5dvh - 24px, 36px) 0;
+  overflow-wrap: anywhere;
 }
 .form-success img {
   width: 64px;
   height: 64px;
   border-radius: 18px;
-  margin-bottom: 16px;
+  display: block;
+  margin: 0 auto 16px;
 }
 .form-success h3 {
   font-size: 24px;
