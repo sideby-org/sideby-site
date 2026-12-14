@@ -31,9 +31,23 @@ The landing site is static. Deploy the main application backend first. Set `VITE
 
 Verify the signed-out form from the welcome origin, then check inbox receipt and Reply-To. A 202 means the mail provider accepted the send. The optional “Try Sideby” link uses ordinary onboarding and carries no enquiry data. For rollback, restore the previous verified static artifact first; keep the API and recipient parameter until the client rollback is confirmed. Review the SST diff before releasing: the existing static distribution and its alias must remain in place. Retire legacy hosting or permissions separately after acceptance.
 
+## Landing page languages
+
+The URL selects the language: `/` (English), `/es/` (Spanish), `/ca/` (Catalan).
+Vite uses one HTML template and shared assets for all three. `SITE_DOMAIN` supplies
+the origin for canonical and alternate links on deployed builds. The header uses
+ordinary navigation; switching language reloads the tour and resets unsent form data.
+Legal documents remain in English.
+
+To add a language, translate a copy of `src/locales/en.json` and register it in
+`src/locales/index.ts` with its language code and native name. Add the new URL to
+`public/sitemap.xml`. Preserve keys,
+`{{email}}` and `<policy>` markup. Topic keys are API values; translate only their
+labels. Run `pnpm test`, `pnpm typecheck` and `pnpm build`, then preview the new URL.
+
 ## Structure
 
-- `src/content.ts`: all copy, scenes and the chat scripts
+- `src/content.ts`: scene geometry and chat structure; `src/locales/`: translated copy
 - `src/world/`: the 3D world (`art.ts` models, `bubble.ts` floating messages, `createWorld.ts` renderer + camera flight)
 - `src/components/`: `ChatWindow`, `SceneRail`, `ContactForm`
 - `src/index.css`: Sideby design tokens (mirrors the app's `theme.css`) and all styles

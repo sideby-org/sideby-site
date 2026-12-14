@@ -2,6 +2,8 @@ import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
+import { readFileSync } from 'node:fs'
+import { homePath, languageForPath, languages } from './src/locales'
 
 import siteConfiguration from './.figma/make/site.json'
 
@@ -9,6 +11,9 @@ import siteConfiguration from './.figma/make/site.json'
 export default defineConfig(({ mode }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
+  const localizedInputs = Object.fromEntries(
+    languages.filter(({ code }) => code !== 'en').map(({ code }) => [code, path.resolve(__dirname, `${code}/index.html`)]),
+  )
 
   return {
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : '/',
@@ -19,6 +24,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          ...localizedInputs,
           privacy: path.resolve(__dirname, 'privacy/index.html'),
           terms: path.resolve(__dirname, 'terms/index.html'),
           cookies: path.resolve(__dirname, 'cookies/index.html'),
@@ -27,6 +33,32 @@ export default defineConfig(({ mode }) => {
       },
     },
     plugins: [
+      {
+        name: 'localized-landing-entries',
+        enforce: 'pre',
+        resolveId(id) {
+          if (Object.values(localizedInputs).includes(id)) return id
+        },
+        load(id) {
+          if (Object.values(localizedInputs).includes(id)) return readFileSync(path.resolve(__dirname, 'index.html'), 'utf8')
+        },
+        // Add navigation URLs after Vite has resolved asset paths.
+        transformIndexHtml: {
+          order: 'post',
+          handler(_, ctx) {
+            if (!isLandingPage(ctx.path)) return
+            const { code } = languageForPath(ctx.originalUrl ?? ctx.path)
+            const origin = process.env.SITE_DOMAIN ? `https://${process.env.SITE_DOMAIN}` : ''
+            const tags: HtmlTagDescriptor[] = languages.map(language => ({
+              tag: 'link',
+              attrs: { rel: 'alternate', hreflang: language.code, href: origin + homePath(language.code) },
+            }))
+            tags.push({ tag: 'link', attrs: { rel: 'alternate', hreflang: 'x-default', href: `${origin}/` } })
+            tags.push({ tag: 'link', attrs: { rel: 'canonical', href: origin + homePath(code) } })
+            return tags
+          },
+        },
+      },
       react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
@@ -51,6 +83,10 @@ export default defineConfig(({ mode }) => {
     },
   }
 })
+
+function isLandingPage(pathname: string) {
+  return languages.some(({ code }) => pathname === `${homePath(code)}index.html`)
+}
 
 type FigmaSiteConfiguration = {
   title?: string
@@ -91,11 +127,8 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
     return html.replace(`<!-- ${slotName} -->`, content)
   }
 
-  const title = config.title ?? "Figma Make App"
-  const description = config.description ?? ''
   const favicon = config.icons?.icon ?? ''
   const socialImage = config.openGraph?.image ?? ''
-  const language = sanitizeHtmlValue(config.language) || 'en'
   const googleAnalyticsId = sanitizeHtmlValue(config.analytics?.googleAnalyticsId)
   const headStart = config.customScripts?.headStart ?? ''
   const headEnd = config.customScripts?.headEnd ?? ''
@@ -124,10 +157,15 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
     },
     transformIndexHtml: {
       order: 'pre',
-      handler(html) {
+      handler(html, ctx) {
+        const route = ctx.originalUrl ?? ctx.path
+        const landing = isLandingPage(ctx.path)
+        const locale = languageForPath(route)
+        const language = landing ? locale.code : sanitizeHtmlValue(config.language) || 'en'
+        const { title, description } = landing ? locale.translation.meta : config
         let result = html
         result = replaceHtmlCommentSlot(result, 'figma:lang', language)
-        result = replaceHtmlCommentSlot(result, 'figma:title', escapeHtmlText(title))
+        result = replaceHtmlCommentSlot(result, 'figma:title', escapeHtmlText(title ?? ''))
         result = replaceHtmlCommentSlot(result, 'figma:head-start', headStart)
         result = replaceHtmlCommentSlot(result, 'figma:head-end', headEnd)
         result = replaceHtmlCommentSlot(result, 'figma:body-start', bodyStart)

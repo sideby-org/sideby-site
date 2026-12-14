@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import { useEffect, useState } from 'react'
 import { BRAND, type ChatMessage } from '../content'
 
@@ -53,17 +54,17 @@ export function ChatWindow({ messages, active, instant = false }: Props) {
   const visible = messages.slice(0, shown)
 
   return (
-    <div className="chat" role="img" aria-label={`Example conversation with ${BRAND.assistant}: ${messages.map((m) => ('text' in m ? m.text : m.card.title)).join(' — ')}`}>
+    <div className="chat" role="img" aria-label={`${t('chat.example')}: ${messages.map((m) => ('text' in m ? m.text : m.card.title)).join(' — ')}`}>
       <div className="chat-head" aria-hidden="true">
         <img className="chat-avatar" src="/sideby-icon.svg" alt="" width={34} height={34} />
         <div className="chat-who">
           <b>{BRAND.assistant}</b>
-          <span>Your neighbourhood assistant</span>
+          <span>{t('chat.assistant')}</span>
         </div>
       </div>
 
       <div className="chat-log" aria-hidden="true">
-        <span className="chat-day">Today</span>
+        <span className="chat-day">{t('chat.today')}</span>
         {visible.map((m, i) => {
           const next = visible[i + 1]
           const lastOfRun = !next || next.from !== m.from
@@ -109,7 +110,7 @@ export function ChatWindow({ messages, active, instant = false }: Props) {
       </div>
 
       <div className="chat-compose" aria-hidden="true">
-        <span className="chat-compose-field">Message {BRAND.assistant}…</span>
+        <span className="chat-compose-field">{t('chat.compose')}</span>
         <span className="chat-compose-send">
           <svg viewBox="0 0 16 16">
             <path d="M2 8h11M9 3.5L13.5 8 9 12.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
