@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 type Stop = { id: string; label: string }
 
 type Props = {
@@ -10,7 +11,7 @@ type Props = {
 
 export function SceneRail({ stops, current, progress, onSelect }: Props) {
   return (
-    <nav className="rail" aria-label="Page sections" style={{ ['--progress' as string]: progress }}>
+    <nav className="rail" aria-label={t('nav.sections')} style={{ ['--progress' as string]: progress }}>
       <span className="rail-track" aria-hidden="true" />
       <span className="rail-fill" aria-hidden="true" />
       <ol>
@@ -19,6 +20,7 @@ export function SceneRail({ stops, current, progress, onSelect }: Props) {
             <button
               type="button"
               className="rail-stop"
+              aria-label={s.label}
               aria-current={i === current ? 'step' : undefined}
               data-state={i < current ? 'done' : undefined}
               onClick={() => onSelect(i)}

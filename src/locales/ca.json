@@ -1,0 +1,149 @@
+{
+  "language": "Idioma",
+  "meta": {
+    "title": "Sideby — el teu barri, a un missatge de distància",
+    "description": "Amb Sideby pots demanar coses en préstec, regalar el que ja no fas servir i organitzar activitats al barri. Explica a en Sid què necessites o què ofereixes i et posarà en contacte amb el veïnat."
+  },
+  "tagline": "El teu barri, a un missatge de distància.",
+  "nav": {
+    "skip": "Ves al formulari de contacte",
+    "main": "Principal",
+    "sections": "Seccions de la pàgina",
+    "how": "Com funciona",
+    "contact": "Contacte",
+    "cta": "Escriu-nos",
+    "tour": "Veure com funciona",
+    "scroll": "Desplaça’t per explorar el barri",
+    "home": "Inici",
+    "site": "Lloc web",
+    "legal": "Informació legal",
+    "privacy": "Política de privacitat (en anglès)",
+    "terms": "Condicions d’ús (en anglès)",
+    "cookies": "Política de galetes (en anglès)",
+    "legal-notice": "Avís legal (en anglès)",
+    "made": "Fet a Brussel·les."
+  },
+  "chat": {
+    "example": "Exemple de conversa amb en Sid",
+    "assistant": "El teu assistent de barri",
+    "today": "Avui",
+    "compose": "Escriu a en Sid…"
+  },
+  "contact": {
+    "label": "Contacta amb nosaltres",
+    "title": "Fem barri.",
+    "body": "Vols que Sideby arribi al teu barri? Representes una entitat local o tens cap pregunta? Escriu-nos i et respondrà algú de l’equip.",
+    "neighbours": "Barris",
+    "start": "Digues-nos on vius i t’ajudarem a començar.",
+    "partners": "Entitats locals",
+    "welcome": "Ens encantaria col·laborar amb centres cívics, associacions i ajuntaments.",
+    "press": "Premsa",
+    "media": "Entrevistes, material gràfic i la història d’en Sid."
+  },
+  "form": {
+    "unavailable": "Aviat podràs contactar amb nosaltres.",
+    "sent": "Missatge enviat. Gràcies!",
+    "reply": "Et respondrem a {{email}}, normalment en un termini de dos dies feiners.",
+    "try": "Prova Sideby",
+    "again": "Envia un altre missatge",
+    "failure": "No hem pogut confirmar l’enviament. Torna-ho a provar d’aquí a uns instants.",
+    "name": "El teu nom",
+    "example": "Àlex Martí",
+    "email": "Correu electrònic",
+    "address": "tu@example.com",
+    "topic": "De què es tracta?",
+    "message": "Missatge",
+    "placeholder": "Parla’ns del teu barri, explica’ns la teva idea o fes-nos una pregunta…",
+    "company": "Empresa",
+    "consent": "Accepto que Sideby faci servir aquestes dades per respondre al meu missatge tal com s’explica a la <policy>política de privacitat (en anglès)</policy>. No t’afegirem a cap llista de correu.",
+    "time": "Solem respondre en dos dies feiners.",
+    "sending": "S’està enviant…",
+    "send": "Envia el missatge"
+  },
+  "topics": {
+    "Bring Sideby to my neighbourhood": "Portar Sideby al meu barri",
+    "Partnerships & local organisations": "Col·laboracions i entitats locals",
+    "Press": "Premsa",
+    "Something else": "Altres consultes"
+  },
+  "errors": {
+    "nameRequired": "Indica el teu nom.",
+    "nameLong": "El nom no pot superar els 100 caràcters.",
+    "nameLine": "Escriu el nom en una sola línia.",
+    "emailRequired": "Necessitem el teu correu per respondre’t.",
+    "emailInvalid": "Introdueix una adreça electrònica vàlida.",
+    "topic": "Tria un tema.",
+    "short": "Afegeix algun detall més (mínim 10 caràcters).",
+    "long": "El missatge no pot superar els 3000 caràcters.",
+    "consent": "Marca la casella per enviar el missatge.",
+    "company": "Deixa aquest camp buit."
+  },
+  "scenes": {
+    "square": {
+      "label": "El teu barri",
+      "title": "Una plaça per conèixer el veïnat.",
+      "body": "Ofertes, peticions, activitats i veïns en un sol lloc. Sense formularis. Digues a en Sid què necessites.",
+      "bubble": "hola, barri! 👋"
+    },
+    "borrow": {
+      "label": "Demanar en préstec",
+      "title": "Abans de comprar, demana-ho al barri.",
+      "body": "Digues a en Sid què necessites i buscarà algú del barri que t’ho pugui deixar.",
+      "bubble": "algú té un trepant?",
+      "request": "Avui necessito un trepant durant una hora",
+      "response": "Hi ha tres veïns a menys de cinc minuts que en tenen un. La Marta està lliure fins a les 18 h:",
+      "card": "Trepant sense fil",
+      "detail": "Marta · Carrer de les Roses · préstec gratuït",
+      "action": "Pregunta-ho a la Marta"
+    },
+    "give": {
+      "label": "Regalar",
+      "title": "El que ja no fas servir troba una altra llar.",
+      "body": "Amb una frase, en Sid prepara un anunci perquè algú del barri s’ho quedi.",
+      "bubble": "regalo cadires!",
+      "request": "Regalo 4 cadires de fusta. Cal recollir-les al portal de casa",
+      "response": "Així quedaria l’anunci. El publico?",
+      "card": "4 cadires de fusta · De franc",
+      "detail": "Recollida al portal · d’avui a diumenge",
+      "action": "Publica l’anunci"
+    },
+    "workshop": {
+      "label": "Organitzar activitats",
+      "title": "Tu fas la proposta. El barri s’hi apunta.",
+      "body": "En Sid prepara la convocatòria i avisa els veïns a qui pot interessar.",
+      "bubble": "taller de bicis dissabte?",
+      "request": "Vull fer un taller de reparació de bicis dissabte al matí",
+      "response": "Ja tinc l’esborrany. A 9 veïns els agraden les bicis 🚲",
+      "card": "Taller de reparació de bicis",
+      "detail": "Dissabte, 10 h · Parc Central · porta la bici",
+      "action": "Publica l’activitat"
+    },
+    "cleanup": {
+      "label": "Voluntariat",
+      "title": "Un carrer millor comença amb un «m’ajudes?».",
+      "body": "Demana ajuda i aplega un grup de veïns per donar un cop de mà.",
+      "bubble": "netegem el solar?",
+      "request": "Algú em pot ajudar a netejar el solar diumenge?",
+      "response": "Ja tens equip! S’hi han apuntat 6 veïns ✋",
+      "card": "Neteja del solar diumenge",
+      "detail": "11 h · Hi haurà guants i bosses",
+      "action": "Mira qui ve"
+    },
+    "movein": {
+      "label": "Acabes d’arribar",
+      "title": "Acabes d’arribar? Coneix el veïnat.",
+      "body": "En Sid et dona la benvinguda i et presenta els veïns.",
+      "bubble": "m’acabo de mudar!",
+      "request": "M’acabo de mudar al carrer de les Roses. Què hauria de saber?",
+      "response": "Et donem la benvinguda! Ja t’han saludat dos veïns 👋",
+      "card": "Et donem la benvinguda al carrer de les Roses",
+      "detail": "2 salutacions · et deixen un carretó a prop de casa",
+      "action": "Torna la salutació"
+    },
+    "join": {
+      "label": "Tot el barri",
+      "title": "Tu ho dius. En Sid se n’encarrega.",
+      "body": "Deixar coses, regalar, quedar, donar un cop de mà. Tot comença amb una frase."
+    }
+  }
+}

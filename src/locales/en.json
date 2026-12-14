@@ -1,0 +1,149 @@
+{
+  "language": "Language",
+  "meta": {
+    "title": "Sideby — your neighbourhood, one message away",
+    "description": "Sideby is a chat-first neighbourhood app. Tell Sid what you need or can offer — borrowing, giving, events, help — and it connects you with the people next door."
+  },
+  "tagline": "Your neighbourhood, one message away.",
+  "nav": {
+    "skip": "Skip to contact form",
+    "main": "Main",
+    "sections": "Page sections",
+    "how": "How it works",
+    "contact": "Contact",
+    "cta": "Get in touch",
+    "tour": "See how it works",
+    "scroll": "Scroll to explore the neighbourhood",
+    "home": "Home",
+    "site": "Site",
+    "legal": "Legal",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "cookies": "Cookie policy",
+    "legal-notice": "Legal notice",
+    "made": "Made in Brussels."
+  },
+  "chat": {
+    "example": "Example conversation with Sid",
+    "assistant": "Your neighbourhood assistant",
+    "today": "Today",
+    "compose": "Message Sid…"
+  },
+  "contact": {
+    "label": "Contact us",
+    "title": "Let’s bring your street together.",
+    "body": "Want Sideby in your neighbourhood, run a local organisation, or just have a question? Send us a message and a real person will get back to you.",
+    "neighbours": "Neighbourhoods",
+    "start": "Tell us where you live and we’ll help you get started.",
+    "partners": "Local organisations",
+    "welcome": "Community centres, associations and councils welcome.",
+    "press": "Press",
+    "media": "Interviews, assets and the story behind Sid."
+  },
+  "form": {
+    "unavailable": "Contact options are coming soon.",
+    "sent": "Message sent — thank you!",
+    "reply": "We’ll get back to you at {{email}}, usually within two working days.",
+    "try": "Try Sideby",
+    "again": "Send another message",
+    "failure": "We couldn’t confirm your message was sent. Please try again in a moment.",
+    "name": "Your name",
+    "example": "Alex Martin",
+    "email": "Email",
+    "address": "you@example.com",
+    "topic": "What’s it about?",
+    "message": "Message",
+    "placeholder": "Tell us about your street, your idea, or your question…",
+    "company": "Company",
+    "consent": "I agree that Sideby may use these details to reply to my message, as described in the <policy>privacy policy</policy>. We never add you to a mailing list.",
+    "time": "We usually reply within two working days.",
+    "sending": "Sending…",
+    "send": "Send message"
+  },
+  "topics": {
+    "Bring Sideby to my neighbourhood": "Bring Sideby to my neighbourhood",
+    "Partnerships & local organisations": "Partnerships & local organisations",
+    "Press": "Press",
+    "Something else": "Something else"
+  },
+  "errors": {
+    "nameRequired": "Please tell us your name.",
+    "nameLong": "That name is a bit long — 100 characters max.",
+    "nameLine": "Use a single line for your name.",
+    "emailRequired": "We need an email address to reply to you.",
+    "emailInvalid": "That doesn’t look like a valid email address.",
+    "topic": "Select a topic.",
+    "short": "Add a little more detail (at least 10 characters).",
+    "long": "Please keep it under 3,000 characters.",
+    "consent": "Check the box above to send.",
+    "company": "Leave this field empty."
+  },
+  "scenes": {
+    "square": {
+      "label": "Your neighbourhood",
+      "title": "A friendly square for the people next door.",
+      "body": "Offers, asks, events and neighbours, all in one place. No forms to fill in. Just tell Sid what you need.",
+      "bubble": "hey neighbour 👋"
+    },
+    "borrow": {
+      "label": "Borrow",
+      "title": "Borrowing beats buying.",
+      "body": "Ask in plain words. Sid finds a neighbour who can lend it.",
+      "bubble": "anyone have a drill?",
+      "request": "I need a drill for an hour today",
+      "response": "Three neighbours within 5 minutes have one. Marta is free until 6pm:",
+      "card": "Cordless drill",
+      "detail": "Marta · Rue des Roses · free to borrow",
+      "action": "Ask Marta"
+    },
+    "give": {
+      "label": "Give away",
+      "title": "Good things find a new home.",
+      "body": "One line becomes a listing neighbours can claim.",
+      "bubble": "free chairs!",
+      "request": "giving away 4 wooden chairs, pickup from my porch",
+      "response": "Here's your listing. Want me to post it?",
+      "card": "4 wooden chairs · Free",
+      "detail": "Porch pickup · today to Sunday",
+      "action": "Post listing"
+    },
+    "workshop": {
+      "label": "Host an event",
+      "title": "Host something. Neighbours show up.",
+      "body": "Sid drafts the event and tells the neighbours who’ll love it.",
+      "bubble": "bike workshop sat?",
+      "request": "want to host a bike repair workshop saturday morning",
+      "response": "Event drafted. 9 neighbours have said they like bike things 🚲",
+      "card": "Bike repair workshop",
+      "detail": "Sat 10:00 · Corner Park · bring your bike",
+      "action": "Publish event"
+    },
+    "cleanup": {
+      "label": "Volunteer",
+      "title": "Small asks add up to a better street.",
+      "body": "One ask turns into a crew of helping hands.",
+      "bubble": "help clean the lot?",
+      "request": "anyone free to help clean the empty lot on sunday?",
+      "response": "You have a crew: 6 neighbours said yes ✋",
+      "card": "Sunday lot clean-up",
+      "detail": "11:00 · gloves and bags provided",
+      "action": "See who’s coming"
+    },
+    "movein": {
+      "label": "Just moved in",
+      "title": "New here? Meet your street on day one.",
+      "body": "Sid welcomes you and introduces the neighbours.",
+      "bubble": "just moved in!",
+      "request": "just moved to rue des Roses, what should I know?",
+      "response": "Welcome! Two neighbours already said hi 👋",
+      "card": "Welcome to Rue des Roses",
+      "detail": "2 hellos · free moving trolley nearby",
+      "action": "Say hi back"
+    },
+    "join": {
+      "label": "All together",
+      "title": "Say it. Sid sorts it.",
+      "body": "Lending, giving, gathering, showing up. It all starts with one plain sentence."
+    }
+  }
+}

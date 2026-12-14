@@ -1,3 +1,5 @@
+import { t } from '../i18n'
+import { Trans } from 'react-i18next'
 import { useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 
 import { TOPICS, sendEnquiry, validate, type Values } from '../contact'
@@ -31,7 +33,7 @@ export function ContactForm() {
   }, [status])
 
   if (!ENDPOINT) {
-    return <p className="form-card">Contact options are coming soon.</p>
+    return <p className="form-card">{t('form.unavailable')}</p>
   }
 
   const set = <K extends keyof Values>(key: K, val: Values[K]) => {
@@ -40,7 +42,10 @@ export function ContactForm() {
   const blur = (key: keyof Values) => {
     setTouched((t) => ({ ...t, [key]: true }))
   }
-  const err = (key: keyof Values) => (touched[key] ? errors[key] : undefined)
+  const err = (key: keyof Values) => {
+    const error = errors[key]
+    return touched[key] && error ? t(error) : undefined
+  }
   const fid = (key: string) => `${id}-${key}`
 
   const onSubmit = async (e: FormEvent) => {
@@ -77,11 +82,11 @@ export function ContactForm() {
       <div ref={resultRef} tabIndex={-1} className="form-card confirmation" role="status" aria-live="polite">
         <div className="form-success">
           <img src="/sideby-icon.svg" alt="" width={64} height={64} />
-          <h3>Message sent — thank you!</h3>
-          <p>We’ll get back to you at {values.email.trim()}, usually within two working days.</p>
+          <h3>{t('form.sent')}</h3>
+          <p>{t('form.reply', { email: values.email.trim() })}</p>
           <div className="confirmation-actions">
             {import.meta.env.VITE_APP_ORIGIN && (
-              <a className="btn btn-primary" href={import.meta.env.VITE_APP_ORIGIN} referrerPolicy="no-referrer">Try Sideby</a>
+              <a className="btn btn-primary" href={import.meta.env.VITE_APP_ORIGIN} referrerPolicy="no-referrer">{t('form.try')}</a>
             )}
             <button
               type="button"
@@ -93,7 +98,7 @@ export function ContactForm() {
                 setStatus('idle')
               }}
             >
-              Send another message
+              {t('form.again')}
             </button>
           </div>
         </div>
@@ -107,14 +112,14 @@ export function ContactForm() {
         <div ref={resultRef} tabIndex={-1} className="form-alert error" role="alert" id={fid('alert')}>
           <span aria-hidden="true">⚠️</span>
           <span>
-            We couldn’t confirm your message was sent. Please try again in a moment.
+            {t('form.failure')}
           </span>
         </div>
       )}
 
       <div className="form-grid">
         <div className="field">
-          <label htmlFor={fid('name')}>Your name</label>
+          <label htmlFor={fid('name')}>{t('form.name')}</label>
           <input
             id={fid('name')}
             name="name"
@@ -126,13 +131,13 @@ export function ContactForm() {
             onBlur={() => blur('name')}
             aria-invalid={!!err('name')}
             aria-describedby={err('name') ? fid('name-err') : undefined}
-            placeholder="Alex Martin"
+            placeholder={t('form.example')}
           />
           {err('name') && <p className="field-error" id={fid('name-err')}>{err('name')}</p>}
         </div>
 
         <div className="field">
-          <label htmlFor={fid('email')}>Email</label>
+          <label htmlFor={fid('email')}>{t('form.email')}</label>
           <input
             id={fid('email')}
             name="email"
@@ -145,22 +150,22 @@ export function ContactForm() {
             onBlur={() => blur('email')}
             aria-invalid={!!err('email')}
             aria-describedby={err('email') ? fid('email-err') : undefined}
-            placeholder="you@example.com"
+            placeholder={t('form.address')}
           />
           {err('email') && <p className="field-error" id={fid('email-err')}>{err('email')}</p>}
         </div>
 
         <div className="field full">
-          <label htmlFor={fid('topic')}>What’s it about?</label>
+          <label htmlFor={fid('topic')}>{t('form.topic')}</label>
           <select id={fid('topic')} name="topic" className="input" value={values.topic} onChange={(e) => set('topic', e.target.value)}>
-            {TOPICS.map((t) => (
-              <option key={t}>{t}</option>
+            {TOPICS.map((topic) => (
+              <option key={topic} value={topic}>{t(`topics.${topic}`)}</option>
             ))}
           </select>
         </div>
 
         <div className="field full">
-          <label htmlFor={fid('message')}>Message</label>
+          <label htmlFor={fid('message')}>{t('form.message')}</label>
           <textarea
             id={fid('message')}
             name="message"
@@ -171,7 +176,7 @@ export function ContactForm() {
             onBlur={() => blur('message')}
             aria-invalid={!!err('message')}
             aria-describedby={err('message') ? fid('message-err') : fid('message-hint')}
-            placeholder="Tell us about your street, your idea, or your question…"
+            placeholder={t('form.placeholder')}
           />
           {err('message') ? (
             <p className="field-error" id={fid('message-err')}>{err('message')}</p>
@@ -181,7 +186,7 @@ export function ContactForm() {
         </div>
 
         <div className="honeypot" aria-hidden="true">
-          <label htmlFor={fid('company')}>Company</label>
+          <label htmlFor={fid('company')}>{t('form.company')}</label>
           <input id={fid('company')} name="company" tabIndex={-1} autoComplete="off" value={values.company} onChange={(e) => set('company', e.target.value)} />
         </div>
 
@@ -200,28 +205,24 @@ export function ContactForm() {
               aria-describedby={err('consent') ? fid('consent-err') : undefined}
             />
             <span>
-              I agree that Sideby may use these details to reply to my message, as described in the{' '}
-              <a href="/privacy/" target="_blank" rel="noopener">
-                privacy policy
-              </a>
-              . We never add you to a mailing list.
+              <Trans i18nKey="form.consent" components={{ policy: <a href="/privacy/" hrefLang="en" target="_blank" rel="noopener" /> }} />
             </span>
           </label>
         </div>
 
         <div className="form-footer full">
           {err('consent') ? (
-            <strong className="consent-error" role="alert" id={fid('consent-err')}>Check the box above to send.</strong>
+            <strong className="consent-error" role="alert" id={fid('consent-err')}>{err('consent')}</strong>
           ) : (
-            <small>We usually reply within two working days.</small>
+            <small>{t('form.time')}</small>
           )}
           <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
             {status === 'sending' ? (
               <>
-                <span className="spinner" aria-hidden="true" /> Sending…
+                <span className="spinner" aria-hidden="true" /> {t('form.sending')}
               </>
             ) : (
-              'Send message'
+              t('form.send')
             )}
           </button>
         </div>
