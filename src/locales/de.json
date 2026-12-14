@@ -1,0 +1,149 @@
+{
+  "language": "Sprache",
+  "meta": {
+    "title": "Sideby – deine Nachbarschaft ist nur eine Nachricht entfernt",
+    "description": "Mit Sideby kannst du Werkzeug ausleihen, Möbel verschenken oder ein Treffen im Viertel organisieren. Sag Sid, was du brauchst oder anbieten kannst. Sid bringt dich mit Menschen aus deiner Nachbarschaft zusammen."
+  },
+  "tagline": "Deine Nachbarschaft ist nur eine Nachricht entfernt.",
+  "nav": {
+    "skip": "Zum Kontaktformular",
+    "main": "Hauptnavigation",
+    "sections": "Seitenabschnitte",
+    "how": "So geht’s",
+    "contact": "Kontakt",
+    "cta": "Schreib uns",
+    "tour": "Sideby entdecken",
+    "scroll": "Scrolle durch dein Viertel",
+    "home": "Startseite",
+    "site": "Website",
+    "legal": "Rechtliches",
+    "privacy": "Datenschutzerklärung (auf Englisch)",
+    "terms": "Nutzungsbedingungen (auf Englisch)",
+    "cookies": "Cookie-Richtlinie (auf Englisch)",
+    "legal-notice": "Impressum (auf Englisch)",
+    "made": "In Brüssel entwickelt."
+  },
+  "chat": {
+    "example": "Beispiel für einen Chat mit Sid",
+    "assistant": "Dein Assistent fürs Viertel",
+    "today": "Heute",
+    "compose": "Nachricht an Sid …"
+  },
+  "contact": {
+    "label": "Kontakt aufnehmen",
+    "title": "Bringen wir dein Viertel zusammen.",
+    "body": "Du möchtest Sideby in dein Viertel holen, bist in einem Verein aktiv oder hast eine Frage? Schreib uns. Jemand aus unserem Team meldet sich bei dir.",
+    "neighbours": "Nachbarschaften",
+    "start": "Sag uns, wo du wohnst. Wir helfen dir beim Start.",
+    "partners": "Lokale Organisationen",
+    "welcome": "Wir freuen uns über Anfragen von Stadtteilzentren, Vereinen und Gemeinden.",
+    "press": "Presse",
+    "media": "Interviews, Bildmaterial und die Geschichte hinter Sid."
+  },
+  "form": {
+    "unavailable": "Hier kannst du uns bald erreichen.",
+    "sent": "Vielen Dank! Deine Nachricht wurde gesendet.",
+    "reply": "Wir antworten dir in der Regel innerhalb von zwei Werktagen an {{email}}.",
+    "try": "Sideby ausprobieren",
+    "again": "Weitere Nachricht senden",
+    "failure": "Wir konnten den Versand deiner Nachricht nicht bestätigen. Versuch es gleich noch einmal.",
+    "name": "Dein Name",
+    "example": "Alex Müller",
+    "email": "E-Mail-Adresse",
+    "address": "du@example.com",
+    "topic": "Worum geht’s?",
+    "message": "Nachricht",
+    "placeholder": "Erzähl uns von deinem Viertel oder deiner Idee oder stell uns eine Frage …",
+    "company": "Unternehmen",
+    "consent": "Ich bin damit einverstanden, dass Sideby meine Angaben gemäß der <policy>Datenschutzerklärung (auf Englisch)</policy> verwendet, um meine Nachricht zu beantworten. Wir nehmen dich in keinen E-Mail-Verteiler auf.",
+    "time": "Wir antworten in der Regel innerhalb von zwei Werktagen.",
+    "sending": "Wird gesendet …",
+    "send": "Nachricht senden"
+  },
+  "topics": {
+    "Bring Sideby to my neighbourhood": "Sideby in mein Viertel holen",
+    "Partnerships & local organisations": "Partnerschaften und lokale Organisationen",
+    "Press": "Presse",
+    "Something else": "Sonstiges"
+  },
+  "errors": {
+    "nameRequired": "Bitte gib deinen Namen ein.",
+    "nameLong": "Dein Name darf höchstens 100 Zeichen lang sein.",
+    "nameLine": "Schreib deinen Namen in eine Zeile.",
+    "emailRequired": "Wir brauchen deine E-Mail-Adresse, um dir zu antworten.",
+    "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "topic": "Bitte wähle ein Thema aus.",
+    "short": "Schreib bitte etwas mehr (mindestens 10 Zeichen).",
+    "long": "Deine Nachricht darf höchstens 3.000 Zeichen lang sein.",
+    "consent": "Setze zum Senden das Häkchen oben.",
+    "company": "Lass dieses Feld leer."
+  },
+  "scenes": {
+    "square": {
+      "label": "Dein Viertel",
+      "title": "Ein Treffpunkt für die Nachbarschaft.",
+      "body": "Angebote, Gesuche und Treffen aus deinem Viertel an einem Ort. Keine Formulare. Sag Sid einfach, was du brauchst.",
+      "bubble": "hallo zusammen 👋"
+    },
+    "borrow": {
+      "label": "Ausleihen",
+      "title": "Lieber ausleihen als kaufen.",
+      "body": "Sag Sid, was du suchst. Sid findet jemanden in der Nähe, der es dir leihen kann.",
+      "bubble": "hat wer eine Bohrmaschine?",
+      "request": "Ich brauche heute für eine Stunde eine Bohrmaschine",
+      "response": "Drei Leute in fünf Minuten Entfernung haben eine. Marta hat bis 18 Uhr Zeit:",
+      "card": "Akkubohrmaschine",
+      "detail": "Marta · Rosenstraße · kostenlos auszuleihen",
+      "action": "Marta fragen"
+    },
+    "give": {
+      "label": "Verschenken",
+      "title": "Deine Sachen finden ein neues Zuhause.",
+      "body": "Ein Satz genügt. Sid erstellt eine Anzeige und jemand aus der Nachbarschaft kann sich die Sachen reservieren.",
+      "bubble": "Stühle zu verschenken!",
+      "request": "Ich verschenke 4 Holzstühle. Abholung vor meiner Haustür",
+      "response": "Hier ist deine Anzeige. Soll ich sie veröffentlichen?",
+      "card": "4 Holzstühle zu verschenken",
+      "detail": "Abholung vor der Haustür · ab heute bis Sonntag",
+      "action": "Anzeige veröffentlichen"
+    },
+    "workshop": {
+      "label": "Veranstaltung planen",
+      "title": "Du hast eine Idee. Das Viertel macht mit.",
+      "body": "Sid schreibt die Einladung und sagt den Leuten im Viertel Bescheid, die das interessieren könnte.",
+      "bubble": "Samstag Fahrräder reparieren?",
+      "request": "Ich würde Samstagvormittag gern einen Fahrradworkshop anbieten",
+      "response": "Die Einladung ist fertig. 9 Leute im Viertel interessieren sich für Fahrräder 🚲",
+      "card": "Fahrradwerkstatt",
+      "detail": "Sa., 10 Uhr · Stadtpark · bring dein Rad mit",
+      "action": "Termin veröffentlichen"
+    },
+    "cleanup": {
+      "label": "Mithelfen",
+      "title": "Gemeinsam wird eure Straße schöner.",
+      "body": "Frag einfach, wer mit anpackt. Schon findet sich ein Team aus der Nachbarschaft.",
+      "bubble": "Wer räumt mit auf?",
+      "request": "Wer hilft mir am Sonntag, das leere Grundstück aufzuräumen?",
+      "response": "Dein Team steht: 6 Leute aus dem Viertel haben zugesagt ✋",
+      "card": "Aufräumaktion am Sonntag",
+      "detail": "11 Uhr · Handschuhe und Säcke gibt’s vor Ort",
+      "action": "Wer ist dabei?"
+    },
+    "movein": {
+      "label": "Frisch eingezogen",
+      "title": "Neu hier? Lern gleich die Leute in deiner Straße kennen.",
+      "body": "Sid heißt dich willkommen und stellt dir deine Nachbarn vor.",
+      "bubble": "gerade eingezogen!",
+      "request": "Ich bin gerade in die Rosenstraße gezogen. Was sollte ich wissen?",
+      "response": "Willkommen! Zwei Leute aus der Nachbarschaft haben dich schon begrüßt 👋",
+      "card": "Willkommen in der Rosenstraße",
+      "detail": "2 Grüße · Sackkarre in der Nähe kostenlos auszuleihen",
+      "action": "Zurückgrüßen"
+    },
+    "join": {
+      "label": "Alle zusammen",
+      "title": "Sag’s Sid. Sid kümmert sich.",
+      "body": "Verleihen, verschenken, zusammenkommen, mithelfen. Alles beginnt mit einem Satz."
+    }
+  }
+}

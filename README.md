@@ -33,8 +33,9 @@ Verify the signed-out form from the welcome origin, then check inbox receipt and
 
 ## Landing page languages
 
-The URL selects the language: `/` (English), `/es/` (Spanish), `/ca/` (Catalan).
-Vite uses one HTML template and shared assets for all three. `SITE_DOMAIN` supplies
+The URL selects the language: `/` (English), `/es/` (Spanish), `/ca/` (Catalan),
+`/fr/` (French) and `/de/` (German). Vite shares one HTML template and the same
+assets across languages. `SITE_DOMAIN` supplies
 the origin for canonical and alternate links on deployed builds. The header uses
 ordinary navigation; switching language reloads the tour and resets unsent form data.
 Legal documents remain in English.
