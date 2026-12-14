@@ -18,16 +18,16 @@ function validAddress(address: string) {
 
 export function validate(v: Values): Errors {
   const e: Errors = {}
-  if (!v.name.trim()) e.name = 'Please tell us your name.'
-  else if (v.name.trim().length > 100) e.name = 'That name is a bit long — 100 characters max.'
-  else if (/[\r\n]/.test(v.name)) e.name = 'Use a single line for your name.'
-  if (!v.email.trim()) e.email = 'We need an email address to reply to you.'
-  else if (!validAddress(v.email.trim())) e.email = 'That doesn’t look like a valid email address.'
-  if (!TOPICS.some(topic => topic === v.topic)) e.topic = 'Select a topic.'
-  if (v.message.trim().length < 10) e.message = 'Add a little more detail (at least 10 characters).'
-  else if (v.message.length > 3000) e.message = 'Please keep it under 3,000 characters.'
-  if (v.consent !== true) e.consent = 'Please agree so we can use your details to reply.'
-  if (v.company !== '') e.company = 'Leave this field empty.'
+  if (!v.name.trim()) e.name = 'errors.nameRequired'
+  else if (v.name.trim().length > 100) e.name = 'errors.nameLong'
+  else if (/[\r\n]/.test(v.name)) e.name = 'errors.nameLine'
+  if (!v.email.trim()) e.email = 'errors.emailRequired'
+  else if (!validAddress(v.email.trim())) e.email = 'errors.emailInvalid'
+  if (!TOPICS.some(topic => topic === v.topic)) e.topic = 'errors.topic'
+  if (v.message.trim().length < 10) e.message = 'errors.short'
+  else if (v.message.length > 3000) e.message = 'errors.long'
+  if (v.consent !== true) e.consent = 'errors.consent'
+  if (v.company !== '') e.company = 'errors.company'
   return e
 }
 

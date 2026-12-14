@@ -1,13 +1,14 @@
+import { home, t } from '../i18n'
 import type { MouseEvent } from 'react'
 import { BRAND } from '../content'
 import { LEGAL_PAGES } from '../legal/company'
 
-export function Logo({ href = '/', onClick }: { href?: string; onClick?: () => void }) {
+export function Logo({ href = home, onClick }: { href?: string; onClick?: () => void }) {
   return (
     <a
       href={href}
       className="logo"
-      aria-label={`${BRAND.name} home`}
+      aria-label={`${BRAND.name} · ${t('nav.home')}`}
       onClick={
         onClick
           ? (e) => {
@@ -37,27 +38,27 @@ export function SiteFooter({ onTop, onContact }: FooterProps) {
           <Logo onClick={onTop} />
           <p>{BRAND.tagline}</p>
         </div>
-        <nav aria-label="Site">
+        <nav aria-label={t('nav.site')}>
           <h2>Sideby</h2>
-          <a href="/" onClick={onTop ? (e) => { e.preventDefault(); onTop() } : undefined}>
-            Home
+          <a href={home} onClick={onTop ? (e) => { e.preventDefault(); onTop() } : undefined}>
+            {t('nav.home')}
           </a>
-          <a href="/#contact" onClick={onContact}>
-            Contact us
+          <a href={`${home}#contact`} onClick={onContact}>
+            {t('contact.label')}
           </a>
         </nav>
-        <nav aria-label="Legal">
-          <h2>Legal</h2>
+        <nav aria-label={t('nav.legal')}>
+          <h2>{t('nav.legal')}</h2>
           {LEGAL_PAGES.map((p) => (
-            <a key={p.href} href={p.href}>
-              {p.label}
+            <a key={p.href} hrefLang="en" href={p.href}>
+              {t(`nav.${p.href.slice(1, -1)}`)}
             </a>
           ))}
         </nav>
       </div>
       <div className="container footer-bottom">
         <p>
-          © {new Date().getFullYear()} {BRAND.name}. Made in Brussels.
+          © {new Date().getFullYear()} {BRAND.name}. {t('nav.made')}
         </p>
       </div>
     </footer>

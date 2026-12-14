@@ -1,12 +1,14 @@
+import { language, t } from './i18n'
+import { homePath, languages } from './locales'
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
-import { BRAND, SCENES, type Scene } from './content'
+import { SCENES, type Scene } from './content'
 import { ChatWindow } from './components/ChatWindow'
 import { ContactForm } from './components/ContactForm'
 import { SceneRail } from './components/SceneRail'
 import { Logo, SiteFooter } from './components/Brand'
 
 const N = SCENES.length
-const RAIL_STOPS = [...SCENES.map((s) => ({ id: s.id, label: s.label })), { id: 'contact', label: 'Contact us' }]
+const RAIL_STOPS = [...SCENES.map((s) => ({ id: s.id, label: s.label })), { id: 'contact', label: t('contact.label') }]
 
 function canUse3D() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
@@ -108,7 +110,7 @@ export default function App() {
   return (
     <>
       <a href="#contact" className="skip-link">
-        Skip to contact form
+        {t('nav.skip')}
       </a>
 
       {use3D && (
@@ -120,17 +122,42 @@ export default function App() {
       <header className="site-header">
         <div className="site-header-inner">
           <Logo onClick={scrollToTop} />
-          <nav className="site-nav" aria-label="Main">
+          <nav className="site-nav" aria-label={t('nav.main')}>
             <a href="#how" onClick={(e) => { if (use3D) { e.preventDefault(); goTo(1) } }}>
-              How it works
+              {t('nav.how')}
             </a>
             <a href="#contact" onClick={goToContact}>
-              Contact
+              {t('nav.contact')}
             </a>
             <a href="#contact" className="btn btn-primary btn-sm" onClick={goToContact}>
-              Get in touch
+              {t('nav.cta')}
             </a>
           </nav>
+          <label className="language-switch">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+              <circle cx="12" cy="12" r="10" />
+              <ellipse cx="12" cy="12" rx="4.3" ry="10" />
+              <path d="M2 12h20" />
+            </svg>
+            <span aria-hidden="true">{language.code.toUpperCase()}</span>
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+            </svg>
+            <select
+              className="language-picker"
+              aria-label={t('language')}
+              value={language.code}
+              onChange={({ target }) => {
+                const url = new URL(window.location.href)
+                url.pathname = homePath(target.value)
+                window.location.assign(url)
+              }}
+            >
+              {languages.map(({ code, name }) => (
+                <option key={code} value={code} lang={code}>{name}</option>
+              ))}
+            </select>
+          </label>
         </div>
       </header>
 
@@ -157,32 +184,31 @@ export default function App() {
         <section ref={contactRef} id="contact" className="page-section contact" aria-labelledby="contact-title">
           <div className="container contact-grid">
             <div className="contact-intro">
-              <p className="eyebrow">Contact us</p>
-              <h2 id="contact-title">Let’s bring your street together.</h2>
+              <p className="eyebrow">{t('contact.label')}</p>
+              <h2 id="contact-title">{t('contact.title')}</h2>
               <p>
-                Want Sideby in your neighbourhood, run a local organisation, or just have a question? Send us a message and a real person
-                will get back to you.
+                {t('contact.body')}
               </p>
               <ul className="contact-points">
                 <li>
                   <span className="ic tone-brand" aria-hidden="true">🏘️</span>
                   <div>
-                    <b>Neighbourhoods</b>
-                    <span>Tell us where you live and we’ll help you get started.</span>
+                    <b>{t('contact.neighbours')}</b>
+                    <span>{t('contact.start')}</span>
                   </div>
                 </li>
                 <li>
                   <span className="ic tone-teal" aria-hidden="true">🤝</span>
                   <div>
-                    <b>Local organisations</b>
-                    <span>Community centres, associations and councils welcome.</span>
+                    <b>{t('contact.partners')}</b>
+                    <span>{t('contact.welcome')}</span>
                   </div>
                 </li>
                 <li>
                   <span className="ic tone-sun" aria-hidden="true">📰</span>
                   <div>
-                    <b>Press</b>
-                    <span>Interviews, assets and the story behind {BRAND.assistant}.</span>
+                    <b>{t('contact.press')}</b>
+                    <span>{t('contact.media')}</span>
                   </div>
                 </li>
               </ul>
@@ -222,18 +248,18 @@ function ScenePanel({ scene: s, index, active, onTour, onContact }: PanelProps) 
         {(hero || last) && (
           <div className="scene-actions">
             <a href="#contact" className="btn btn-primary" onClick={onContact}>
-              {hero ? 'Get in touch' : 'Contact us'}
+              {t(hero ? 'nav.cta' : 'contact.label')}
             </a>
             {hero && (
               <button type="button" className="btn btn-ghost" onClick={onTour}>
-                See how it works
+                {t('nav.tour')}
               </button>
             )}
           </div>
         )}
         {hero && (
           <p className="scroll-cue" aria-hidden="true">
-            <span /> Scroll to explore the neighbourhood
+            <span /> {t('nav.scroll')}
           </p>
         )}
       </div>

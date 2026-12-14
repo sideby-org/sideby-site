@@ -1,0 +1,149 @@
+{
+  "language": "Idioma",
+  "meta": {
+    "title": "Sideby — tu barrio, a un mensaje de distancia",
+    "description": "Con Sideby puedes pedir cosas prestadas, regalar lo que ya no usas y organizar actividades en tu barrio. Cuéntale a Sid qué necesitas o qué ofreces y te pondrá en contacto con tus vecinos."
+  },
+  "tagline": "Tu barrio, a un mensaje de distancia.",
+  "nav": {
+    "skip": "Ir al formulario de contacto",
+    "main": "Principal",
+    "sections": "Secciones de la página",
+    "how": "Cómo funciona",
+    "contact": "Contacto",
+    "cta": "Escríbenos",
+    "tour": "Ver cómo funciona",
+    "scroll": "Desplázate para explorar el barrio",
+    "home": "Inicio",
+    "site": "Sitio web",
+    "legal": "Información legal",
+    "privacy": "Política de privacidad (en inglés)",
+    "terms": "Condiciones de uso (en inglés)",
+    "cookies": "Política de cookies (en inglés)",
+    "legal-notice": "Aviso legal (en inglés)",
+    "made": "Hecho en Bruselas."
+  },
+  "chat": {
+    "example": "Ejemplo de conversación con Sid",
+    "assistant": "Tu asistente de barrio",
+    "today": "Hoy",
+    "compose": "Escribe a Sid…"
+  },
+  "contact": {
+    "label": "Contacta con nosotros",
+    "title": "Hagamos barrio.",
+    "body": "¿Quieres que Sideby llegue a tu barrio? ¿Representas a una entidad local o tienes alguna pregunta? Escríbenos y te responderá alguien del equipo.",
+    "neighbours": "Barrios",
+    "start": "Dinos dónde vives y te ayudaremos a dar los primeros pasos.",
+    "partners": "Entidades locales",
+    "welcome": "Nos encantaría colaborar con centros cívicos, asociaciones y ayuntamientos.",
+    "press": "Prensa",
+    "media": "Entrevistas, material gráfico y la historia de Sid."
+  },
+  "form": {
+    "unavailable": "Pronto podrás contactar con nosotros.",
+    "sent": "¡Mensaje enviado! Gracias.",
+    "reply": "Te responderemos a {{email}}, normalmente en un plazo de dos días laborables.",
+    "try": "Probar Sideby",
+    "again": "Enviar otro mensaje",
+    "failure": "No hemos podido confirmar el envío. Vuelve a intentarlo en unos instantes.",
+    "name": "Tu nombre",
+    "example": "Álex Martín",
+    "email": "Correo electrónico",
+    "address": "tu@example.com",
+    "topic": "¿De qué se trata?",
+    "message": "Mensaje",
+    "placeholder": "Háblanos de tu barrio, cuéntanos tu idea o haznos una pregunta…",
+    "company": "Empresa",
+    "consent": "Acepto que Sideby utilice estos datos para responder a mi mensaje según la <policy>política de privacidad (en inglés)</policy>. No te añadiremos a ninguna lista de correo.",
+    "time": "Solemos responder en dos días laborables.",
+    "sending": "Enviando…",
+    "send": "Enviar mensaje"
+  },
+  "topics": {
+    "Bring Sideby to my neighbourhood": "Llevar Sideby a mi barrio",
+    "Partnerships & local organisations": "Colaboraciones y entidades locales",
+    "Press": "Prensa",
+    "Something else": "Otro asunto"
+  },
+  "errors": {
+    "nameRequired": "Indica tu nombre.",
+    "nameLong": "El nombre no puede superar los 100 caracteres.",
+    "nameLine": "Escribe tu nombre en una sola línea.",
+    "emailRequired": "Necesitamos tu correo para responderte.",
+    "emailInvalid": "Introduce una dirección de correo válida.",
+    "topic": "Selecciona un asunto.",
+    "short": "Añade algún detalle más (mínimo 10 caracteres).",
+    "long": "El mensaje no puede superar los 3000 caracteres.",
+    "consent": "Marca la casilla para enviar el mensaje.",
+    "company": "Deja este campo vacío."
+  },
+  "scenes": {
+    "square": {
+      "label": "Tu barrio",
+      "title": "Una plaza para conocer a tus vecinos.",
+      "body": "Ofertas, peticiones, actividades y vecinos en un mismo lugar. Sin formularios. Dile a Sid qué necesitas.",
+      "bubble": "¡hola, barrio! 👋"
+    },
+    "borrow": {
+      "label": "Pedir prestado",
+      "title": "¿Comprar? Mejor pedir prestado.",
+      "body": "Dile a Sid qué necesitas y buscará a alguien del barrio que te lo pueda prestar.",
+      "bubble": "¿alguien tiene un taladro?",
+      "request": "Hoy necesito un taladro una hora",
+      "response": "Hay tres a menos de cinco minutos. Marta está libre hasta las 18:00:",
+      "card": "Taladro inalámbrico",
+      "detail": "Marta · Calle de las Rosas · préstamo gratuito",
+      "action": "Preguntar a Marta"
+    },
+    "give": {
+      "label": "Regalar",
+      "title": "Lo que ya no usas encuentra otro hogar.",
+      "body": "Con una frase, Sid prepara un anuncio para que alguien del barrio se lo quede.",
+      "bubble": "¡regalo sillas!",
+      "request": "Regalo 4 sillas de madera. Hay que recogerlas en mi portal",
+      "response": "Así quedaría el anuncio. ¿Lo publico?",
+      "card": "4 sillas de madera · Gratis",
+      "detail": "Recogida en el portal · de hoy al domingo",
+      "action": "Publicar anuncio"
+    },
+    "workshop": {
+      "label": "Organizar actividades",
+      "title": "Tú propones el plan. El barrio se apunta.",
+      "body": "Sid prepara la convocatoria y avisa a los vecinos a quienes les puede interesar.",
+      "bubble": "¿taller de bicis el sábado?",
+      "request": "Quiero montar un taller de reparación de bicis el sábado por la mañana",
+      "response": "Ya tengo el borrador. A 9 vecinos les gustan las bicis 🚲",
+      "card": "Taller de reparación de bicis",
+      "detail": "Sábado, 10:00 · Parque Central · trae tu bici",
+      "action": "Publicar actividad"
+    },
+    "cleanup": {
+      "label": "Voluntariado",
+      "title": "Una calle mejor empieza con un «¿me ayudas?».",
+      "body": "Pide ayuda y reúne a un grupo de vecinos para echar una mano.",
+      "bubble": "¿limpiamos el solar?",
+      "request": "¿Alguien me ayuda a limpiar el solar el domingo?",
+      "response": "¡Ya tienes equipo! Se han apuntado 6 vecinos ✋",
+      "card": "Limpieza del solar el domingo",
+      "detail": "11:00 · Habrá guantes y bolsas",
+      "action": "Ver quién viene"
+    },
+    "movein": {
+      "label": "Recién llegados",
+      "title": "¿Acabas de llegar? Conoce a tus vecinos.",
+      "body": "Sid te da la bienvenida y te presenta al vecindario.",
+      "bubble": "¡acabo de mudarme!",
+      "request": "Me acabo de mudar a la calle de las Rosas. ¿Qué debería saber?",
+      "response": "¡Te damos la bienvenida! Ya te han saludado dos vecinos 👋",
+      "card": "Te damos la bienvenida a la calle de las Rosas",
+      "detail": "2 saludos · te prestan una carretilla cerca de casa",
+      "action": "Devolver el saludo"
+    },
+    "join": {
+      "label": "Todo el barrio",
+      "title": "Tú lo dices. Sid se encarga.",
+      "body": "Prestar, regalar, quedar, echar una mano. Todo empieza con una frase."
+    }
+  }
+}
