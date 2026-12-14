@@ -1,0 +1,149 @@
+{
+  "language": "Langue",
+  "meta": {
+    "title": "Sideby — votre quartier à portée de message",
+    "description": "Avec Sideby, empruntez un outil, donnez un meuble ou organisez une activité dans votre quartier. Dites à Sid ce que vous cherchez ou proposez et Sid vous mettra en contact avec vos voisins."
+  },
+  "tagline": "Votre quartier à portée de message.",
+  "nav": {
+    "skip": "Aller au formulaire de contact",
+    "main": "Navigation principale",
+    "sections": "Sections de la page",
+    "how": "Comment ça marche",
+    "contact": "Contact",
+    "cta": "Écrivez-nous",
+    "tour": "Découvrir Sideby",
+    "scroll": "Faites défiler pour explorer le quartier",
+    "home": "Accueil",
+    "site": "Site",
+    "legal": "Informations légales",
+    "privacy": "Politique de confidentialité (en anglais)",
+    "terms": "Conditions d’utilisation (en anglais)",
+    "cookies": "Politique relative aux cookies (en anglais)",
+    "legal-notice": "Mentions légales (en anglais)",
+    "made": "Créé à Bruxelles."
+  },
+  "chat": {
+    "example": "Exemple de conversation avec Sid",
+    "assistant": "Votre assistant de quartier",
+    "today": "Aujourd’hui",
+    "compose": "Écrire à Sid…"
+  },
+  "contact": {
+    "label": "Contactez-nous",
+    "title": "Faisons vivre votre quartier.",
+    "body": "Vous aimeriez lancer Sideby dans votre quartier ? Vous représentez une association locale ou vous avez une question ? Écrivez-nous, quelqu’un de l’équipe vous répondra.",
+    "neighbours": "Quartiers",
+    "start": "Dites-nous où vous habitez et nous vous aiderons à démarrer.",
+    "partners": "Organisations locales",
+    "welcome": "Maisons de quartier, associations et communes, votre participation est la bienvenue.",
+    "press": "Presse",
+    "media": "Interviews, visuels et histoire de Sid."
+  },
+  "form": {
+    "unavailable": "Vous pourrez bientôt nous contacter ici.",
+    "sent": "Merci, votre message a bien été envoyé !",
+    "reply": "Nous vous répondrons à l’adresse {{email}}, en général sous deux jours ouvrés.",
+    "try": "Essayer Sideby",
+    "again": "Envoyer un autre message",
+    "failure": "Nous n’avons pas pu confirmer l’envoi de votre message. Réessayez dans un instant.",
+    "name": "Votre nom",
+    "example": "Camille Martin",
+    "email": "Adresse e-mail",
+    "address": "vous@example.com",
+    "topic": "Quel est le sujet de votre message ?",
+    "message": "Message",
+    "placeholder": "Parlez-nous de votre quartier, partagez votre idée ou posez votre question…",
+    "company": "Entreprise",
+    "consent": "J’accepte que Sideby utilise ces informations pour répondre à mon message, conformément à sa <policy>politique de confidentialité (en anglais)</policy>. Nous ne vous inscrirons à aucune liste de diffusion.",
+    "time": "Nous répondons en général sous deux jours ouvrés.",
+    "sending": "Envoi en cours…",
+    "send": "Envoyer le message"
+  },
+  "topics": {
+    "Bring Sideby to my neighbourhood": "Lancer Sideby dans mon quartier",
+    "Partnerships & local organisations": "Partenariats et organisations locales",
+    "Press": "Presse",
+    "Something else": "Autre sujet"
+  },
+  "errors": {
+    "nameRequired": "Indiquez votre nom.",
+    "nameLong": "Votre nom ne peut pas dépasser 100 caractères.",
+    "nameLine": "Saisissez votre nom sur une seule ligne.",
+    "emailRequired": "Indiquez votre adresse e-mail pour que nous puissions vous répondre.",
+    "emailInvalid": "Saisissez une adresse e-mail valide.",
+    "topic": "Choisissez un sujet.",
+    "short": "Ajoutez quelques précisions (au moins 10 caractères).",
+    "long": "Votre message ne peut pas dépasser 3 000 caractères.",
+    "consent": "Cochez la case pour envoyer votre message.",
+    "company": "Laissez ce champ vide."
+  },
+  "scenes": {
+    "square": {
+      "label": "Votre quartier",
+      "title": "Une place pour se retrouver entre voisins.",
+      "body": "Offres, demandes, activités et voisins au même endroit. Pas de formulaire à remplir. Dites simplement à Sid ce qu’il vous faut.",
+      "bubble": "bonjour le quartier 👋"
+    },
+    "borrow": {
+      "label": "Emprunter",
+      "title": "Pourquoi acheter quand on peut emprunter ?",
+      "body": "Dites à Sid ce que vous cherchez. Sid trouve quelqu’un dans le quartier qui peut vous le prêter.",
+      "bubble": "qui a une perceuse ?",
+      "request": "J’ai besoin d’une perceuse pendant une heure aujourd’hui",
+      "response": "Trois voisins à moins de cinq minutes de chez vous en ont une. Marta est disponible jusqu’à 18 h :",
+      "card": "Perceuse sans fil",
+      "detail": "Marta · Rue des Roses · prêt gratuit",
+      "action": "Demander à Marta"
+    },
+    "give": {
+      "label": "Donner",
+      "title": "Une seconde vie pour vos objets.",
+      "body": "En une phrase, créez une annonce pour que vos voisins puissent réserver ce que vous donnez.",
+      "bubble": "chaises à donner !",
+      "request": "Je donne 4 chaises en bois, à récupérer devant chez moi",
+      "response": "Voici votre annonce. Je la publie ?",
+      "card": "4 chaises en bois à donner",
+      "detail": "Devant chez moi · d’aujourd’hui à dimanche",
+      "action": "Publier l’annonce"
+    },
+    "workshop": {
+      "label": "Organiser une activité",
+      "title": "Lancez une idée. Vos voisins vous rejoignent.",
+      "body": "Sid prépare l’invitation et prévient les voisins que l’activité pourrait intéresser.",
+      "bubble": "atelier vélo samedi ?",
+      "request": "J’aimerais organiser un atelier de réparation de vélos samedi matin",
+      "response": "L’invitation est prête. 9 voisins ont dit qu’ils aimaient le vélo 🚲",
+      "card": "Atelier de réparation de vélos",
+      "detail": "Samedi à 10 h · Parc de la Place · apportez votre vélo",
+      "action": "Publier l’événement"
+    },
+    "cleanup": {
+      "label": "Donner un coup de main",
+      "title": "Un coup de main qui change la rue.",
+      "body": "Il suffit de demander pour réunir une équipe de voisins prêts à aider.",
+      "bubble": "on nettoie le terrain ?",
+      "request": "Qui pourrait m’aider à nettoyer le terrain vague dimanche ?",
+      "response": "Vous avez votre équipe : 6 voisins ont dit oui ✋",
+      "card": "Nettoyage du terrain dimanche",
+      "detail": "11 h · gants et sacs fournis",
+      "action": "Voir qui participe"
+    },
+    "movein": {
+      "label": "Emménager",
+      "title": "Vous venez d’arriver ? Faites connaissance.",
+      "body": "Sid vous accueille et vous présente vos voisins.",
+      "bubble": "je viens d’emménager !",
+      "request": "Je viens d’emménager rue des Roses. Qu’est-ce que je devrais savoir ?",
+      "response": "Bienvenue ! Deux voisins vous ont déjà dit bonjour 👋",
+      "card": "Bienvenue rue des Roses",
+      "detail": "2 petits mots de bienvenue · diable à emprunter gratuitement à proximité",
+      "action": "Répondre"
+    },
+    "join": {
+      "label": "Tous ensemble",
+      "title": "Dites-le à Sid. Sid s’en occupe.",
+      "body": "Prêter, donner, se retrouver, s’entraider. Tout commence par une phrase."
+    }
+  }
+}
